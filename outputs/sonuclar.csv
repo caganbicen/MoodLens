@@ -1,0 +1,19 @@
+﻿Metin,Beklenen,Baskın,İkincil,Güven,Gerekçe,Model,Mutluluk,Üzüntü,Öfke,Korku,Heyecan,Kaygı,Şaşkınlık,Hayal kırıklığı,Nötr
+"Sonunda tatile çıktık, içim sevinç dolu!",Mutluluk,Mutluluk,—,Emin,Tatil ve sevinç ifadeleri mutluluğu net bir şekilde yansıtıyor.,gemini-3.1-flash-lite,100,0,0,0,0,0,0,0,0
+"En sevdiğim kitabı kaybettim, içim buruk.",Üzüntü,Üzüntü,—,Emin,Kitap kaybı ve burukluk hissi üzüntüye işaret ediyor.,gemini-3.1-flash-lite,0,100,0,0,0,0,0,0,0
+"Yine sıranın önüne geçtiler, buna çok sinirlendim!",Öfke,Öfke,—,Emin,Sıra ihlali ve sinirlenme ifadesi doğrudan öfke belirtisidir.,gemini-3.1-flash-lite,0,0,100,0,0,0,0,0,0
+Karanlıkta bir çığlık duyunca korkudan donakaldım.,Korku,Korku,—,Emin,"Karanlık, çığlık ve donakalmak korku duygusunun temel ögeleridir.",gemini-3.1-flash-lite,0,0,0,100,0,0,0,0,0
+"Yarın ilk kez sahneye çıkacağım, sabırsızlanıyorum!",Heyecan,Heyecan,—,Emin,İlk kez sahneye çıkma durumu ve sabırsızlık heyecanı gösterir.,gemini-3.1-flash-lite,0,0,0,0,100,0,0,0,0
+Ya sınavda bildiklerimi unutursam diye düşünmeden edemiyorum.,Kaygı,Kaygı,—,Emin,Unutma ihtimali üzerine düşünmek kaygı verici bir durumdur.,gemini-3.1-flash-lite,0,0,0,0,0,100,0,0,0
+Kutudan bir bilet çıkacağını hiç tahmin etmezdim!,Şaşkınlık,Şaşkınlık,—,Emin,Tahmin etmemek ve beklenmedik bir durum şaşkınlık yaratır.,gemini-3.1-flash-lite,0,0,0,0,0,0,100,0,0
+Aylarca beklediğim film beklentilerimin çok altında kaldı.,Hayal kırıklığı,Hayal kırıklığı,—,Emin,Beklenti karşılanmadığı için hissedilen olumsuzluk hayal kırıklığıdır.,gemini-3.1-flash-lite,0,0,0,0,0,0,0,100,0
+Toplantı saat üçte başlayacak.,Nötr,Nötr,—,Emin,"Cümle sadece bilgi aktaran, duygudan arınmış bir ifadedir.",gemini-3.1-flash-lite,0,0,0,0,0,0,0,0,100
+Bugün yüzümden gülümseme eksik olmadı.,Mutluluk,Mutluluk,—,Emin,Gülümsemenin varlığı mutluluk durumunu gösterir.,gemini-3.1-flash-lite,100,0,0,0,0,0,0,0,0
+Vedalaştıktan sonra gözlerim doldu.,Üzüntü,Üzüntü,—,Emin,Vedalaşma anındaki duygusal yoğunluk üzüntüye işaret eder.,gemini-3.1-flash-lite,0,100,0,0,0,0,0,0,0
+Bütün emeğimi yok saymalarına öyle kızdım ki!,Öfke,Öfke,—,Emin,Emeğin yok sayılmasına karşı gösterilen sert tepki öfke barındırır.,gemini-3.1-flash-lite,0,0,100,0,0,0,0,0,0
+Köpek üstüme koşunca dehşete kapıldım.,Korku,Korku,—,Emin,Dehşete kapılma ifadesi yoğun korkuyu temsil eder.,gemini-3.1-flash-lite,0,0,0,100,0,0,0,0,0
+"Yarın mezun oluyorum, sabırsızlanıyorum ama ayrılık da içimi burkuyor.",Heyecan,Heyecan,Üzüntü,Emin değil,Mezuniyetin getirdiği heyecan ile ayrılığın yarattığı üzüntü birbirine eşittir.,gemini-3.1-flash-lite,0,50,0,0,50,0,0,0,0
+Sonuçlar açıklanana kadar içim rahat etmeyecek.,Kaygı,Kaygı,—,Emin,Beklenti ve iç rahatsızlığı kaygıya dair net göstergelerdir.,gemini-3.1-flash-lite,0,0,0,0,0,100,0,0,0
+Bir anda kar yağmaya başlayınca gözlerime inanamadım.,Şaşkınlık,Şaşkınlık,—,Emin,Gözlerine inanamamak şaşkınlık tepkisini vurgular.,gemini-3.1-flash-lite,0,0,0,0,0,0,100,0,0
+"Çok daha iyi bir sonuç ummuştum, hevesim kursağımda kaldı.",Hayal kırıklığı,Hayal kırıklığı,—,Emin,Hevesin kursakta kalması hayal kırıklığının belirgin ifadesidir.,gemini-3.1-flash-lite,0,0,0,0,0,0,0,100,0
+Kitap üç bölümden oluşuyor.,Nötr,Nötr,—,Emin,Kitabın bölümleri hakkında sadece teknik bilgi verilmektedir.,gemini-3.1-flash-lite,0,0,0,0,0,0,0,0,100

@@ -1,0 +1,12 @@
+﻿Etiket,precision,recall,f1-score,support
+Mutluluk,1.0,1.0,1.0,2.0
+Üzüntü,1.0,1.0,1.0,2.0
+Öfke,1.0,1.0,1.0,2.0
+Korku,1.0,1.0,1.0,2.0
+Heyecan,1.0,1.0,1.0,2.0
+Kaygı,1.0,1.0,1.0,2.0
+Şaşkınlık,1.0,1.0,1.0,2.0
+Hayal kırıklığı,1.0,1.0,1.0,2.0
+Nötr,1.0,1.0,1.0,2.0
+macro avg,1.0,1.0,1.0,18.0
+weighted avg,1.0,1.0,1.0,18.0
