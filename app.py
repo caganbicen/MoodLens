@@ -1,4 +1,5 @@
 import csv
+import time
 import json
 import os
 from pathlib import Path
@@ -47,6 +48,34 @@ def parse_result(item, index, sentence):
             **{name: scores.get(name, 0) for name in COLORS}}
 
 
+def send_request(url, body, batch):
+    # Yalnızca geçici hatalarda, ilk denemeden sonra 1 ve 2 saniye bekle.
+    timeout = (6, 75 if batch else 15)
+    for attempt in range(3):
+        try:
+            response = requests.post(url, headers={"x-goog-api-key": KEY}, json=body, timeout=timeout)
+            if response.status_code not in (500, 502, 503, 504):
+                return response
+            reason = f"Gemini geçici olarak yanıt veremiyor ({response.status_code})."
+        except requests.exceptions.SSLError:
+            raise ValueError("Güvenli bağlantı doğrulanamadı. Sistem saatini ve ağını kontrol et.") from None
+        except requests.Timeout:
+            reason = "Gemini isteği zaman aşımına uğradı."
+            if batch or attempt >= 1:
+                break
+        except requests.ConnectionError:
+            reason = "Gemini bağlantısı kesildi. İnternet bağlantını kontrol et."
+        except requests.RequestException:
+            raise ValueError("İstek gönderilemedi. Bağlantı ayarlarını kontrol et.") from None
+        if attempt == 2:
+            break
+        delay = 2 ** attempt
+        if __name__ == "__main__":
+            st.caption(f"{reason} {delay} saniye sonra yeniden denenecek.")
+        time.sleep(delay)
+    raise ValueError(f"{reason} Lütfen biraz sonra tekrar dene.")
+
+
 def analyze(sentences):
     if not sentences or any(not s.strip() for s in sentences):
         raise ValueError("Önce bir metin gir.")
@@ -59,11 +88,7 @@ def analyze(sentences):
         "generationConfig": {"responseMimeType": "application/json"}
     }
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
-    try:
-        timeout = (6, 25 if len(sentences) == 1 else 75)
-        response = requests.post(url, headers={"x-goog-api-key": KEY}, json=body, timeout=timeout)
-    except requests.RequestException:
-        raise ValueError("Bağlantı kurulamadı veya zaman aşımı oldu. Tekrar dene.") from None
+    response = send_request(url, body, batch=len(sentences) > 1)
     if response.status_code == 429:
         raise ValueError("Kullanım limiti doldu (429). Kotanı kontrol et ve daha sonra tekrar dene.")
     if response.status_code in (401, 403) or (response.status_code == 400 and "API_KEY" in response.text.upper()):

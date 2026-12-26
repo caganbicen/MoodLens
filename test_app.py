@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import app
 import pandas as pd
@@ -15,7 +15,8 @@ class AnalysisTests(unittest.TestCase):
 
     @patch.object(app, "KEY", "dummy")
     @patch("app.requests.post")
-    def test_errors(self, post):
+    @patch("app.time.sleep")
+    def test_errors(self, sleep, post):
         for status, label in [(429, "429"), (403, "anahtar"), (400, "anahtar"),
                               (200, "boş"), (503, "503")]:
             with self.subTest(status=status):
@@ -24,6 +25,21 @@ class AnalysisTests(unittest.TestCase):
                 post.return_value.json.return_value = {"candidates": []}
                 with self.assertRaisesRegex(ValueError, label):
                     app.analyze(["örnek"])
+                self.assertEqual(post.call_count, 3 if status == 503 else 1)
+                post.reset_mock()
+
+    @patch("app.time.sleep")
+    @patch("app.requests.post")
+    def test_retry(self, post, sleep):
+        ok = Mock(status_code=200)
+        post.side_effect = [Mock(status_code=503), Mock(status_code=503), ok]
+        self.assertIs(app.send_request("test", {}, False), ok)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [1, 2])
+        post.side_effect = [app.requests.Timeout(), ok]
+        self.assertIs(app.send_request("test", {}, False), ok)
+        post.side_effect = [app.requests.Timeout()]
+        with self.assertRaisesRegex(ValueError, "zaman aşımı"):
+            app.send_request("test", {}, True)
 
     def test_tie(self):
         item = {"id": 0, "puan": {"Heyecan": 50, "Kaygı": 50}, "emin": True, "neden": "Eşit"}
